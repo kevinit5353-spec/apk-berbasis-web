@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Product - StockCluster Pro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card fade-in-up">
+            <div class="card-header bg-gradient-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-edit me-2"></i>Edit Produk</h4>
+                <small class="text-white-50">Perbarui informasi produk</small>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" class="needs-validation" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label fw-bold">
+                                <i class="fas fa-tag me-2 text-primary"></i>Product Name
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="name" name="name"
+                                   value="{{ product.name }}" required>
+                            <div class="invalid-feedback">
+                                Please provide a product name.
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label fw-bold">
+                                <i class="fas fa-layer-group me-2 text-success"></i>Category
+                            </label>
+                            <select class="form-select form-select-lg" id="category" name="category" required>
+                                <option value="">Choose a category...</option>
+                                <option value="Smartphones" {% if product.category == 'Smartphones' %}selected{% endif %}>📱 Smartphones</option>
+                                <option value="Laptops" {% if product.category == 'Laptops' %}selected{% endif %}>💻 Laptops</option>
+                                <option value="Tablets" {% if product.category == 'Tablets' %}selected{% endif %}>📱 Tablets</option>
+                                <option value="Headphones" {% if product.category == 'Headphones' %}selected{% endif %}>🎧 Headphones</option>
+                                <option value="Smartwatches" {% if product.category == 'Smartwatches' %}selected{% endif %}>⌚ Smartwatches</option>
+                                <option value="Gaming" {% if product.category == 'Gaming' %}selected{% endif %}>🎮 Gaming</option>
+                                <option value="Cameras" {% if product.category == 'Cameras' %}selected{% endif %}>📷 Cameras</option>
+                                <option value="Accessories" {% if product.category == 'Accessories' %}selected{% endif %}>🔌 Accessories</option>
+                                <option value="Other" {% if product.category == 'Other' %}selected{% endif %}>📦 Other</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                Please select a category.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="price" class="form-label fw-bold">
+                                <i class="fas fa-dollar-sign me-2 text-warning"></i>Harga (Rp)
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text">Rp</span>
+                                <input type="number" class="form-control" id="price" name="price"
+                                       value="{{ product.price }}" step="0.01" min="0" required>
+                                <div class="invalid-feedback">
+                                    Silakan berikan harga yang valid.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="stock" class="form-label fw-bold">
+                                <i class="fas fa-boxes me-2 text-info"></i>Jumlah Stok
+                            </label>
+                            <input type="number" class="form-control form-control-lg" id="stock" name="stock"
+                                   value="{{ product.stock }}" min="0" required>
+                            <div class="invalid-feedback">
+                                Silakan berikan jumlah stok.
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if product.cluster is not none %}
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Current Priority:</strong>
+                        {% if product.cluster == 0 %}
+                            <span class="badge bg-danger">High Priority</span>
+                        {% elif product.cluster == 1 %}
+                            <span class="badge bg-warning">Medium Priority</span>
+                        {% elif product.cluster == 2 %}
+                            <span class="badge bg-success">Low Priority</span>
+                        {% endif %}
+                        <small class="text-muted">(Will be recalculated after clustering)</small>
+                    </div>
+                    {% endif %}
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-save me-2"></i>Update Product
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form validation
+(function () {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+        }, false)
+    })
+})()
+</script>
+{% endblock %}

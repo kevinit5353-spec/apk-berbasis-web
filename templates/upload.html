@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Products - StockCluster Pro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card fade-in-up">
+            <div class="card-header bg-gradient-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-cloud-upload-alt me-2"></i>Bulk Upload Products</h4>
+                <small class="text-white-50">Import multiple products from a CSV file</small>
+            </div>
+            <div class="card-body p-4">
+                <div class="row">
+                    <div class="col-lg-6">
+                        <form method="POST" enctype="multipart/form-data" action="{{ url_for('upload') }}" id="uploadForm">
+                            <div class="upload-zone text-center p-4 border border-2 border-dashed rounded-3 mb-4"
+                                 style="border-color: #dee2e6 !important;">
+                                <i class="fas fa-file-csv fa-3x text-primary mb-3"></i>
+                                <h5 class="mb-2">Drop your CSV file here</h5>
+                                <p class="text-muted mb-3">or click to browse</p>
+                                <input type="file" class="d-none" id="fileInput" name="file" accept=".csv" required>
+                                <button type="button" class="btn btn-primary btn-lg" id="chooseFileBtn" onclick="document.getElementById('fileInput').click()">
+                                    <i class="fas fa-folder-open me-2"></i>Choose File
+                                </button>
+                            </div>
+
+                            <div class="d-flex justify-content-between">
+                                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                                    <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                                </a>
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-upload me-2"></i>Upload & Process
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="card border-info">
+                            <div class="card-header bg-info text-white">
+                                <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>CSV Format Guide</h6>
+                            </div>
+                            <div class="card-body">
+                                <p class="mb-3">Your CSV file must contain these columns:</p>
+                                <div class="table-responsive">
+                                    <table class="table table-sm">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Column</th>
+                                                <th>Type</th>
+                                                <th>Example</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><code>name</code></td>
+                                                <td>Text</td>
+                                                <td>iPhone 15 Pro</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>category</code></td>
+                                                <td>Text</td>
+                                                <td>Smartphones</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>price</code></td>
+                                                <td>Number</td>
+                                                <td>999.99</td>
+                                            </tr>
+                                            <tr>
+                                                <td><code>stock</code></td>
+                                                <td>Integer</td>
+                                                <td>50</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card mt-3">
+                            <div class="card-body">
+                                <h6 class="card-title"><i class="fas fa-file-alt me-2 text-success"></i>Sample Data</h6>
+<pre class="bg-light p-2 small rounded">
+name,category,price,stock
+iPhone 15,Smartphones,14999850,50
+MacBook Pro,Laptops,29999850,25
+AirPods Pro,Headphones,3749850,100
+iPad Pro,Tablets,11999850,30</pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download Sample CSV -->
+        <div class="card mt-4 border-warning">
+            <div class="card-body text-center">
+                <h6 class="card-title text-warning mb-3">
+                    <i class="fas fa-download me-2"></i>Need a Sample CSV?
+                </h6>
+                <p class="mb-3">Download our example dataset to see the correct format and get started quickly.</p>
+                <a href="{{ url_for('static', filename='example_dataset.csv') }}" class="btn btn-warning" download>
+                    <i class="fas fa-download me-2"></i>Download Sample CSV
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Drag and drop functionality
+const uploadZone = document.querySelector('.upload-zone');
+const fileInput = document.getElementById('fileInput');
+
+uploadZone.addEventListener('click', () => fileInput.click());
+
+uploadZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadZone.style.borderColor = '#007bff';
+    uploadZone.style.backgroundColor = '#f8f9ff';
+});
+
+uploadZone.addEventListener('dragleave', () => {
+    uploadZone.style.borderColor = '#dee2e6';
+    uploadZone.style.backgroundColor = '';
+});
+
+uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.style.borderColor = '#dee2e6';
+    uploadZone.style.backgroundColor = '';
+
+    const files = e.dataTransfer.files;
+    if (files.length && files[0].name.endsWith('.csv')) {
+        fileInput.files = files;
+        // Update only the visible content, keep the input hidden
+        const icon = uploadZone.querySelector('i');
+        const title = uploadZone.querySelector('h5');
+        const subtitle = uploadZone.querySelector('p');
+        const button = uploadZone.querySelector('button');
+
+        if (icon) icon.className = 'fas fa-check-circle fa-3x text-success mb-3';
+        if (title) title.innerHTML = 'File Selected!';
+        if (title) title.className = 'mb-2 text-success';
+        if (subtitle) subtitle.textContent = files[0].name;
+        if (button) {
+            button.innerHTML = '<i class="fas fa-upload me-2"></i>Upload Now';
+            button.className = 'btn btn-success btn-lg';
+        }
+    }
+});
+
+fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length) {
+        // Update only the visible content, keep the input hidden
+        const icon = uploadZone.querySelector('i');
+        const title = uploadZone.querySelector('h5');
+        const subtitle = uploadZone.querySelector('p');
+        const button = uploadZone.querySelector('button');
+
+        if (icon) icon.className = 'fas fa-file-csv fa-3x text-primary mb-3';
+        if (title) title.innerHTML = 'File Selected!';
+        if (title) title.className = 'mb-2';
+        if (subtitle) subtitle.textContent = e.target.files[0].name;
+        if (button) {
+            button.innerHTML = '<i class="fas fa-upload me-2"></i>Upload Now';
+            button.className = 'btn btn-success btn-lg';
+        }
+    }
+});
+</script>
+{% endblock %}

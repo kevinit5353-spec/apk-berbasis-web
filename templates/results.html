@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+{% block title %}Clustering Results - StockCluster Pro{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h1 class="mb-4"><i class="fas fa-chart-pie"></i> Hasil Clustering</h1>
+        <p class="text-muted">Produk telah dikelompokkan berdasarkan harga dan stok</p>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="row">
+            {% for center in centers %}
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            {% if center.cluster == 0 %}
+                                <span class="badge bg-danger">Prioritas Tinggi</span>
+                            {% elif center.cluster == 1 %}
+                                <span class="badge bg-warning">Prioritas Sedang</span>
+                            {% elif center.cluster == 2 %}
+                                <span class="badge bg-success">Prioritas Rendah</span>
+                            {% endif %}
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Rata-rata Harga:</strong> Rp{{ "%.2f"|format(center.price) }}</p>
+                        <p><strong>Rata-rata Stok:</strong> {{ "%.0f"|format(center.stock) }}</p>
+                        <p><strong>Jumlah Produk:</strong> {{ products|selectattr('cluster', 'equalto', center.cluster)|list|length }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-line"></i> Metrik Clustering</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <strong>Silhouette Score:</strong>
+                    <span class="badge bg-info">{{ metrics.silhouette_score }}</span>
+                    <small class="text-muted d-block">
+                        {% if metrics.silhouette_score >= 0.7 %}
+                            Excellent clustering
+                        {% elif metrics.silhouette_score >= 0.5 %}
+                            Good clustering
+                        {% elif metrics.silhouette_score >= 0.25 %}
+                            Fair clustering
+                        {% else %}
+                            Poor clustering
+                        {% endif %}
+                    </small>
+                </div>
+                <div class="mb-3">
+                    <strong>Davies-Bouldin Index:</strong>
+                    <span class="badge bg-secondary">{{ metrics.davies_bouldin_score }}</span>
+                    <small class="text-muted d-block">
+                        {% if metrics.davies_bouldin_score <= 0.5 %}
+                            Excellent clustering
+                        {% elif metrics.davies_bouldin_score <= 1.0 %}
+                            Good clustering
+                        {% elif metrics.davies_bouldin_score <= 1.5 %}
+                            Fair clustering
+                        {% else %}
+                            Poor clustering
+                        {% endif %}
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if plot_filename %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-chart-scatter"></i> Visualisasi Clustering</h5>
+            </div>
+            <div class="card-body text-center">
+                <img src="{{ url_for('static', filename=plot_filename) }}" alt="Clustering Visualization" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-list"></i> Produk yang Dikelompokkan</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Tingkat Prioritas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for product in products %}
+                            <tr>
+                                <td>{{ product.id }}</td>
+                                <td>{{ product.name }}</td>
+                                <td>{{ product.category }}</td>
+                                <td>Rp{{ "%.2f"|format(product.price) }}</td>
+                                <td>{{ product.stock }}</td>
+                                <td>
+                                    {% if product.cluster == 0 %}
+                                        <span class="badge bg-danger">Prioritas Tinggi</span>
+                                    {% elif product.cluster == 1 %}
+                                        <span class="badge bg-warning">Prioritas Sedang</span>
+                                    {% elif product.cluster == 2 %}
+                                        <span class="badge bg-success">Prioritas Rendah</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12 text-center">
+        <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+            <i class="fas fa-arrow-left me-2"></i>Kembali ke Dashboard
+        </a>
+        <a href="{{ url_for('export') }}" class="btn btn-success btn-lg">
+            <i class="fas fa-download me-2"></i>Ekspor ke CSV
+        </a>
+    </div>
+</div>
+{% endblock %}

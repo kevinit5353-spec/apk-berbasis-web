@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product - StockCluster Pro{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card fade-in-up">
+            <div class="card-header bg-gradient-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Tambah Produk Baru</h4>
+                <small class="text-white-50">Tambahkan produk secara manual ke inventaris Anda</small>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST" class="needs-validation" novalidate>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="name" class="form-label fw-bold">
+                                <i class="fas fa-tag me-2 text-primary"></i>Product Name
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="name" name="name"
+                                   placeholder="e.g., iPhone 15 Pro Max" required>
+                            <div class="invalid-feedback">
+                                Please provide a product name.
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="category" class="form-label fw-bold">
+                                <i class="fas fa-layer-group me-2 text-success"></i>Kategori
+                            </label>
+                            <select class="form-select form-select-lg" id="category" name="category" required>
+                                <option value="">Pilih kategori...</option>
+                                <option value="Smartphones">📱 Smartphone</option>
+                                <option value="Laptops">💻 Laptop</option>
+                                <option value="Tablets">📱 Tablet</option>
+                                <option value="Headphones">🎧 Headphone</option>
+                                <option value="Smartwatches">⌚ Smartwatch</option>
+                                <option value="Gaming">🎮 Gaming</option>
+                                <option value="Cameras">📷 Kamera</option>
+                                <option value="Accessories">🔌 Aksesoris</option>
+                                <option value="Other">📦 Lainnya</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                Silakan pilih kategori.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="price" class="form-label fw-bold">
+                                <i class="fas fa-dollar-sign me-2 text-warning"></i>Harga (Rp)
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text">Rp</span>
+                                <input type="number" class="form-control" id="price" name="price"
+                                       placeholder="0.00" step="0.01" min="0" required>
+                                <div class="invalid-feedback">
+                                    Silakan berikan harga yang valid.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="stock" class="form-label fw-bold">
+                                <i class="fas fa-boxes me-2 text-info"></i>Jumlah Stok
+                            </label>
+                            <input type="number" class="form-control form-control-lg" id="stock" name="stock"
+                                   placeholder="contoh: 50" min="0" required>
+                            <div class="invalid-feedback">
+                                Silakan berikan jumlah stok.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product Preview -->
+                    <div class="card border-info mt-4" id="productPreview" style="display: none;">
+                        <div class="card-header bg-info text-white">
+                            <h6 class="mb-0"><i class="fas fa-eye me-2"></i>Pratinjau Produk</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Nama:</strong> <span id="previewName"></span></p>
+                                    <p><strong>Kategori:</strong> <span id="previewCategory"></span></p>
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Harga:</strong> Rp<span id="previewPrice"></span></p>
+                                    <p><strong>Stok:</strong> <span id="previewStock"></span> unit</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-arrow-left me-2"></i>Kembali ke Dashboard
+                        </a>
+                        <button type="submit" class="btn btn-success btn-lg">
+                            <i class="fas fa-save me-2"></i>Tambah Produk
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Tips -->
+        <div class="card mt-4 border-success">
+            <div class="card-body">
+                <h6 class="card-title text-success mb-3">
+                    <i class="fas fa-lightbulb me-2"></i>Tips Cepat
+                </h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Gunakan nama produk yang deskriptif</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Pilih kategori yang sesuai</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Masukkan harga yang akurat</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Sertakan tingkat stok saat ini</li>
+                            <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Periksa sebelum mengirim</li>
+                            <li class="mb-2"><i class="fas fa-info-circle text-info me-2"></i>Produk akan dikelompokkan setelah penambahan</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Form validation
+(function () {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+    Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+        }, false)
+    })
+})()
+
+// Live preview
+function updatePreview() {
+    const name = document.getElementById('name').value;
+    const category = document.getElementById('category').value;
+    const price = document.getElementById('price').value;
+    const stock = document.getElementById('stock').value;
+
+    if (name && category && price && stock) {
+        document.getElementById('previewName').textContent = name;
+        document.getElementById('previewCategory').textContent = category;
+        document.getElementById('previewPrice').textContent = parseFloat(price).toFixed(2);
+        document.getElementById('previewStock').textContent = stock;
+        document.getElementById('productPreview').style.display = 'block';
+    } else {
+        document.getElementById('productPreview').style.display = 'none';
+    }
+}
+
+document.querySelectorAll('input, select').forEach(element => {
+    element.addEventListener('input', updatePreview);
+});
+</script>
+{% endblock %}

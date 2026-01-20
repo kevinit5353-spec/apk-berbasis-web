@@ -1,0 +1,21 @@
+Kode Produk,Nama Produk,Kategori,Stok Awal,Stok Akhir,Jumlah Terjual,Harga Satuan (Rp),Total Penjualan (Rp)
+E001,"Televisi LED 43""",Televisi,116,98,18,12817330,230711940
+E002,"Laptop Core i5 15""",Laptop,63,49,14,10377857,145289998
+E003,Powerbank 10.000 mAh,Aksesoris,78,65,13,3781719,49162347
+E004,Speaker Bluetooth,Audio,68,19,49,14216813,696623837
+E005,Headphone Wireless,Audio,55,3,52,13185701,685656452
+E006,Smartphone Android 6GB/128GB,Smartphone,105,37,68,5828130,396312840
+E007,Smartwatch Series 7,Wearable,143,109,34,10069559,342365006
+E008,Kamera DSLR 24MP,Kamera,51,38,13,8842263,114949419
+E009,"Monitor LED 27""",Monitor,102,34,68,11655810,792595080
+E010,Keyboard Mechanical,Aksesoris,108,6,102,5576252,568777704
+E011,Mouse Wireless,Aksesoris,68,7,61,8234668,502314748
+E012,Router WiFi Dual Band,Networking,125,105,20,5520744,110414880
+E013,Printer Inkjet,Printer,38,12,26,2966964,77141064
+E014,Proyektor Mini,Proyektor,96,5,91,11395133,1036957103
+E015,Harddisk Eksternal 1TB,Penyimpanan,140,122,18,5099957,91799226
+E016,SSD NVMe 512GB,Penyimpanan,117,96,21,3934043,82614903
+E017,Earbuds TWS,Audio,86,44,42,12326675,517720350
+E018,Modem 4G LTE,Networking,95,77,18,926626,16679268
+E019,"Tablet Android 10""",Tablet,150,94,56,6310959,353413704
+E020,TV Box Android,Multimedia,62,13,49,3106954,152240746
